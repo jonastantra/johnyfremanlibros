@@ -1,0 +1,774 @@
+/* Optimized CSS for ultra-fast loading */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Critical CSS - Above the fold */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%23ffffff;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%23ffffff;stop-opacity:0"/></radialGradient></defs><circle cx="200" cy="300" r="100" fill="url(%23grad)"/><circle cx="800" cy="200" r="150" fill="url(%23grad)"/><circle cx="600" cy="700" r="80" fill="url(%23grad)"/></svg>') no-repeat center;
+    background-size: cover;
+    opacity: 0.3;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcf7f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+    from { filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.3)); }
+    to { filter: drop-shadow(0 0 30px rgba(107, 207, 127, 0.3)); }
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-primary {
+    display: inline-block;
+    padding: 18px 40px;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cta-primary:hover::before {
+    left: 100%;
+}
+
+.cta-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+}
+
+/* Featured Book Section */
+.featured-book {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #16213e 0%, #0f3460 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.featured-book::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(107, 207, 127, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.book-presentation {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.book-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.book-cover-3d {
+    width: 300px;
+    height: 400px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateY(-15deg) rotateX(5deg);
+    transition: transform 0.3s ease;
+    animation: bookFloat 6s ease-in-out infinite;
+    will-change: transform;
+}
+
+.book-cover-3d:hover {
+    transform: rotateY(-10deg) rotateX(2deg) scale(1.05);
+}
+
+@keyframes bookFloat {
+    0%, 100% { transform: rotateY(-15deg) rotateX(5deg) translateY(0px); }
+    50% { transform: rotateY(-15deg) rotateX(5deg) translateY(-10px); }
+}
+
+.book-front {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2d1b3d, #1a1a1a);
+    border: 2px solid rgba(255, 107, 107, 0.3);
+    border-radius: 8px;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.book-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.book-subtitle {
+    font-size: 0.9rem;
+    color: #ccc;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.book-logo {
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.book-spine {
+    width: 40px;
+    height: 100%;
+    background: linear-gradient(180deg, #2d1b3d, #1a1a1a);
+    position: absolute;
+    right: -40px;
+    top: 0;
+    transform: rotateY(90deg);
+    transform-origin: left;
+    border-radius: 0 8px 8px 0;
+}
+
+.book-back {
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    position: absolute;
+    transform: translateZ(-40px);
+    border-radius: 8px;
+}
+
+.featured-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+}
+
+.featured-subtitle {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: #fff;
+    line-height: 1.4;
+}
+
+.featured-question {
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 4px solid #ff6b6b;
+    padding: 20px;
+    margin-bottom: 2rem;
+    border-radius: 0 10px 10px 0;
+}
+
+.featured-question p {
+    color: #ff6b6b;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.featured-promise {
+    margin-bottom: 2rem;
+}
+
+.featured-promise p {
+    color: #6bcf7f;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.cta-featured {
+    font-size: 1.2rem;
+    padding: 20px 40px;
+    margin-bottom: 2rem;
+    animation: ctaPulse 2s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.payment-badges {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.payment-badges span {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Quiz Section */
+.quiz-section {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #0f3460 0%, #16213e 100%);
+}
+
+.quiz-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.quiz-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.quiz-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+.quiz-questions {
+    margin-bottom: 3rem;
+}
+
+.quiz-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    will-change: transform;
+}
+
+.quiz-item:hover {
+    border-color: rgba(107, 207, 127, 0.3);
+    background: rgba(107, 207, 127, 0.05);
+}
+
+.quiz-check {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.quiz-item p {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.quiz-result {
+    background: linear-gradient(135deg, rgba(107, 207, 127, 0.1), rgba(255, 107, 107, 0.1));
+    border: 2px solid rgba(107, 207, 127, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    margin-top: 2rem;
+}
+
+.quiz-result h3 {
+    color: #6bcf7f;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Non-critical CSS - Below the fold */
+.books-section {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #ffd93d, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.book-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.book-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(107, 207, 127, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.book-card:hover::before {
+    opacity: 1;
+}
+
+.book-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+.book-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.book-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.book-card p {
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.book-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #6bcf7f;
+    position: relative;
+    z-index: 2;
+}
+
+.benefits {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #1a1a2e 0%, #0f3460 100%);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.benefit-item {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+    will-change: transform;
+}
+
+.benefit-item:hover {
+    transform: scale(1.05);
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.testimonials {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #0f3460 0%, #16213e 100%);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 4px solid #ff6b6b;
+    will-change: transform;
+}
+
+.testimonial-text {
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.testimonial-author {
+    font-weight: 600;
+    color: #ffd93d;
+}
+
+.final-cta {
+    padding: 100px 0;
+    text-align: center;
+    background: linear-gradient(135deg, #ff6b6b, #6bcf7f);
+}
+
+.final-cta h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.final-cta p {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    opacity: 0.9;
+}
+
+.price-highlight {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 0;
+    }
+    
+    .book-presentation {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .book-cover-3d {
+        width: 250px;
+        height: 330px;
+        transform: rotateY(-10deg) rotateX(3deg);
+    }
+    
+    .book-title {
+        font-size: 1.5rem;
+    }
+    
+    .book-subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .book-logo {
+        font-size: 0.7rem;
+        padding: 12px;
+    }
+    
+    .quiz-item {
+        padding: 15px;
+        gap: 10px;
+    }
+    
+    .quiz-item p {
+        font-size: 1rem;
+    }
+    
+    .payment-badges {
+        justify-content: center;
+    }
+    
+    .books-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .benefits-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .book-card,
+    .benefit-item,
+    .testimonial {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .book-cover-3d {
+        width: 200px;
+        height: 280px;
+    }
+    
+    .book-title {
+        font-size: 1.3rem;
+    }
+    
+    .featured-question,
+    .featured-promise {
+        padding: 15px;
+    }
+    
+    .cta-featured {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+    }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .hero h1 {
+        text-rendering: optimizeLegibility;
+    }
+}
+
+/* Quick Buy Button Styles */
+.cta-quick-buy {
+    display: inline-block;
+    background: linear-gradient(135deg, #00c9ff, #92fe9d);
+    color: white;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 15px 0;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 25px rgba(0, 201, 255, 0.4);
+    animation: quickBuyPulse 1.5s ease-in-out infinite;
+}
+
+.cta-quick-buy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+.cta-quick-buy:hover::before {
+    left: 100%;
+}
+
+.cta-quick-buy:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 201, 255, 0.6);
+    background: linear-gradient(135deg, #ff6b6b, #ffa500);
+    animation: none;
+}
+
+@keyframes quickBuyPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 25px rgba(0, 201, 255, 0.4);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 12px 35px rgba(0, 201, 255, 0.6);
+    }
+}
+
+/* Floating Quick Buy Button */
+.floating-quick-buy {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: linear-gradient(135deg, #ff6b6b, #ffa500);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+    animation: floatingPulse 2s ease-in-out infinite;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    max-width: 200px;
+}
+
+.floating-quick-buy:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.8);
+    animation: none;
+}
+
+@keyframes floatingPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+    }
+    50% {
+        transform: scale(1.03);
+        box-shadow: 0 12px 35px rgba(255, 107, 107, 0.8);
+    }
+}
+
+/* Responsive Adjustments for Quick Buy Buttons */
+@media (max-width: 768px) {
+    .cta-quick-buy {
+        padding: 12px 25px;
+        font-size: 1rem;
+        margin: 10px 0;
+    }
+    
+    .floating-quick-buy {
+        min-width: 140px;
+        max-width: 160px;
+        padding: 10px 15px;
+        font-size: 0.8rem;
+        bottom: 15px;
+        right: 15px;
+        letter-spacing: 0.3px;
+    }
+}
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

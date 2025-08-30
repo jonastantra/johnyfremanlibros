@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johny Freeman - Colección Completa de Libros de Transformación Personal</title>
+    <meta name="description" content="Descubre los 10 libros más poderosos de Johny Freeman para transformar tu vida, relaciones y mentalidad. Métodos probados por más de 5.000 personas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* SISTEMA DE COLORES MEJORADO */
+        :root {
+            /* Colores principales */
+            --primary: #ff4757;        /* Rojo vibrante para CTAs */
+            --secondary: #2ed573;      /* Verde para éxito/testimonios */
+            --accent: #ffa502;         /* Naranja para precios/ofertas */
+            
+            /* Fondos */
+            --bg-primary: #1e2a4a;     /* Azul oscuro principal */
+            --bg-secondary: #2c3e50;   /* Gris azulado */
+            --bg-light: #34495e;       /* Más claro para tarjetas */
+            
+            /* Textos */
+            --text-primary: #ffffff;   /* Blanco puro */
+            --text-secondary: #ecf0f1; /* Blanco ligeramente gris */
+            --text-muted: #bdc3c7;     /* Gris claro para texto secundario */
+            
+            /* Estados */
+            --success: #2ed573;
+            --warning: #ffa502;
+            --error: #ff4757;
+            
+            /* Sombras */
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HERO SECTION MEJORADO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 71, 87, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(46, 213, 115, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: imageFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes imageFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-text {
+            text-align: left;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.1;
+        }
+        
+        .hero-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+            margin-bottom: 3rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+        
+        .cta-primary {
+            display: inline-block;
+            padding: 20px 50px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+            background: #ff3838;
+        }
+        
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+        
+        /* FEATURED BOOK SECTION MEJORADO */
+        .featured-book {
+            padding: 120px 0;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+        
+        .book-presentation {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+        }
+        
+        .book-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+        
+        .book-cover-3d {
+            width: 320px;
+            height: 420px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(-15deg) rotateX(5deg);
+            transition: transform 0.3s ease;
+            animation: bookFloat 6s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+        }
+        
+        .book-cover-3d:hover {
+            transform: rotateY(-10deg) rotateX(2deg) scale(1.05);
+        }
+        
+        @keyframes bookFloat {
+            0%, 100% { transform: rotateY(-15deg) rotateX(5deg) translateY(0px); }
+            50% { transform: rotateY(-15deg) rotateX(5deg) translateY(-15px); }
+        }
+        
+        .book-front {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c2c54, #1a1a2e);
+            border: 3px solid var(--primary);
+            border-radius: 12px;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .book-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+        
+        .book-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+        
+        .book-logo {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.4);
+            text-transform: uppercase;
+        }
+        
+        .featured-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+        
+        .featured-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: var(--accent);
+            line-height: 1.3;
+        }
+        
+        .featured-question {
+            background: rgba(255, 71, 87, 0.1);
+            border: 2px solid var(--primary);
+            border-left: 6px solid var(--primary);
+            padding: 30px;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+        }
+        
+        .featured-question p {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .featured-promise {
+            margin-bottom: 3rem;
+        }
+        
+        .featured-promise p {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .cta-featured {
+            font-size: 1.3rem;
+            padding: 25px 50px;
+            margin-bottom: 2rem;
+            background: var(--secondary);
+            animation: ctaPulse 2s ease-in-out infinite;
+        }
+        
+        .cta-featured:hover {
+            background: #24d364;
+        }
+        
+        @keyframes ctaPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        .payment-badges {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-badges span {
+            background: var(--bg-light);
+            color: var(--text-secondary);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* QUIZ SECTION MEJORADO */
+        .quiz-section {
+            padding: 120px 0;
+            background: var(--bg-primary);
+        }
+        
+        .quiz-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .quiz-title {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+        
+        .quiz-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 4rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        
+        .quiz-questions {
+            margin-bottom: 4rem;
+        }
+        
+        .quiz-item {
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .quiz-item:hover {
+            border-color: var(--secondary);
+            background: rgba(46, 213, 115, 0.1);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .quiz-check {
+            font-size: 2rem;
+            flex-shrink: 0;
+            color: var(--secondary);
+        }
+        
+        .quiz-item p {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .quiz-result {
+            background: linear-gradient(135deg, rgba(46, 213, 115, 0.2), rgba(255, 71, 87, 0.1));
+            border: 3px solid var(--secondary);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 3rem;
+        }
+        
+        .quiz-result h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        /* BOOKS SECTION MEJORADO */
+        .books-section {
+            padding: 120px 0;
+            background: var(--bg-secondary);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 4rem;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .book-card {
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 165, 2, 0.05), rgba(255, 71, 87, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .book-card:hover::before {
+            opacity: 1;
+        }
+        
+        .book-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+        
+        .book-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 2;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+        
+        .book-card p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            font-size: 1rem;
+        }
+        
+        .book-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--accent);
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* FAQ SECTION MEJORADO */
+        .faq-section {
+            padding: 120px 0;
+            background: var(--bg-primary);
+        }
+        
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--secondary);
+            box-shadow: var(--shadow-light);
+        }
+        
+        .faq-question {
+            padding: 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+        
+        .faq-question:hover {
+            background: rgba(46, 213, 115, 0.05);
+        }
+        
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: var(--secondary);
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+        
+        .faq-answer p {
+            padding: 0 30px 30px 30px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        /* URGENT OFFER MEJORADO */
+        .urgent-offer {
+            padding: 100px 0;
+            background: var(--bg-secondary);
+        }
+        
+        .offer-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            border: 4px solid var(--primary);
+            border-radius: 25px;
+            padding: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .offer-box::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes borderGlow {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+        
+        .urgent-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+        }
+        
+        .price-section {
+            margin-bottom: 3rem;
+        }
+        
+        .old-price {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        
+        .current-price {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .discount-text {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        
+        .urgency-text {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+        
+        .countdown-container {
+            margin: 4rem 0;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .countdown-box {
+            background: var(--bg-light);
+            border: 3px solid var(--secondary);
+            border-radius: 15px;
+            padding: 25px 20px;
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+        
+        .countdown-separator {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+        
+        .cta-urgent {
+            display: inline-block;
+            padding: 25px 60px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-heavy);
+            margin: 2rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: ctaPulse 2s ease-in-out infinite;
+        }
+        
+        .cta-urgent:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 50px rgba(46, 213, 115, 0.4);
+            background: #24d364;
+        }
+        
+        /* RESPONSIVE MEJORADO */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-image {
+                max-width: 90%;
+                animation: none;
+            }
+            
+            .book-presentation {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+            
+            .book-cover-3d {
+                width: 280px;
+                height: 370px;
+            }
+            
+            .quiz-item {
+                padding: 25px 20px;
+                gap: 15px;
+            }
+            
+            .faq-question {
+                padding: 25px 20px;
+                font-size: 1.1rem;
+            }
+            
+            .faq-answer p {
+                padding: 0 20px 25px 20px;
+                font-size: 1rem;
+            }
+            
+            .countdown-timer {
+                gap: 10px;
+            }
+            
+            .countdown-box {
+                min-width: 70px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .offer-box {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-visual">
+                    <img src="images/superacion.webp" alt="Transformación Personal: De la frustración al éxito - Del fracaso a la celebración" class="hero-image" loading="eager" width="800" height="600">
+                </div>
+                <div class="hero-text">
+                    <h1><span class="hero-highlight">🔥 Colección Completa</span><br>Johny Freeman</h1>
+                    <p class="hero-subtitle">
+                        Los <strong>10 libros más poderosos</strong> para transformar tu vida, dominar tus relaciones y 
+                        desarrollar una mentalidad invencible. Más de <strong>5,000 personas</strong> ya han cambiado sus vidas.
+                    </p>
+                    <a href="#metodo-prohibido" class="cta-primary">🚀 Descubrir el Método</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- El Método Prohibido - Featured Book Section -->
+    <section id="metodo-prohibido" class="featured-book">
+        <div class="container">
+            <div class="book-presentation">
+                <div class="book-visual">
+                    <div class="book-cover-3d">
+                        <div class="book-front">
+                            <div class="book-title">El Manual<br>Prohibido</div>
+                            <div class="book-subtitle">Conquista desde tu esencia.<br>Sé irresistible sin fingir.</div>
+                            <div class="book-logo">🚫 Método<br>Prohibido</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="book-info">
+                    <h2 class="featured-title">🚫 EL MÉTODO PROHIBIDO</h2>
+                    <h3 class="featured-subtitle">"CONQUISTA A QUIEN QUIERAS SIN FINGIR, NI CAMBIAR QUIÉN ERES"</h3>
+                    
+                    <div class="featured-question">
+                        <p><strong>¿Cansado/a de sentirte inseguro/a, tímido/a o no saber por dónde empezar para conectar con esa persona especial?</strong></p>
+                    </div>
+                    
+                    <div class="featured-promise">
+                        <p><strong>Descubre el método probado para volverte magnético/a, despertar deseo y lograr que te vea como alguien irresistible.</strong></p>
+                    </div>
+                    
+                    <a href="#quiz" class="cta-primary cta-featured">¡Sí, quiero ser irresistible!</a>
+                    
+                    <div class="payment-badges">
+                        <span>🔒 Hotmart</span>
+                        <span>💳 SSL</span>
+                        <span>✅ Garantía</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <div class="quiz-content">
+                <h2 class="quiz-title">🤔 ¿Te identificas con esto?</h2>
+                <p class="quiz-subtitle">Responde mentalmente estas preguntas para descubrir cómo el Método Prohibido puede cambiar tu realidad:</p>
+                
+                <div class="quiz-questions">
+                    <div class="quiz-item fade-in">
+                        <span class="quiz-check">✅</span>
+                        <p>¿Te cuesta iniciar una conversación con alguien que te atrae?</p>
+                    </div>
+                    
+                    <div class="quiz-item fade-in">
+                        <span class="quiz-check">✅</span>
+                        <p>¿Sientes que tus citas se vuelven aburridas o monótonas?</p>
+                    </div>
+                    
+                    <div class="quiz-item fade-in">
+                        <span class="quiz-check">✅</span>
+                        <p>¿Te gustaría saber exactamente qué decir y cómo actuar para generar interés?</p>
+                    </div>
+                    
+                    <div class="quiz-item fade-in">
+                        <span class="quiz-check">✅</span>
+                        <p>¿Quieres que esa persona te busque y piense en ti constantemente?</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-result">
+                    <h3>Si respondiste "SÍ" a alguna de estas preguntas, el Método Prohibido es tu solución definitiva.</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="libros" class="books-section">
+        <div class="container">
+            <h2 class="section-title">📚 Los 10 Libros Que Cambiarán Tu Vida</h2>
+            
+            <div class="books-grid">
+                <div class="book-card fade-in">
+                    <span class="book-icon">🚫</span>
+                    <h3>El Método Prohibido</h3>
+                    <p>Conquista a quien quieras sin fingir, ni cambiar quién eres. La guía definitiva para volverte irresistible.</p>
+                    <div class="book-price">$19.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">👑</span>
+                    <h3>Guía para ser un Hombre de Alto Valor</h3>
+                    <p>Desarrolla la mentalidad, presencia y características que te convertirán en un hombre de alto valor.</p>
+                    <div class="book-price">$17.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">🏛️</span>
+                    <h3>El Estoicismo para la Felicidad</h3>
+                    <p>Cómo encontrar la satisfacción y la paz en un mundo caótico usando principios estoicos milenarios.</p>
+                    <div class="book-price">$16.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">🖤</span>
+                    <h3>Psicología de la Seducción Negra</h3>
+                    <p>Reglas no escritas para conquistar con maestría. Cómo dominar las dinámicas del deseo y el poder.</p>
+                    <div class="book-price">$21.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">🧠</span>
+                    <h3>Mentalidad de Abundancia</h3>
+                    <p>Transforma tu forma de pensar sobre el dinero, las oportunidades y el éxito para crear riqueza.</p>
+                    <div class="book-price">$18.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">⚡</span>
+                    <h3>Energía Magnética Masculina</h3>
+                    <p>Desarrolla un carisma natural y una presencia que atrae naturalmente a las personas hacia ti.</p>
+                    <div class="book-price">$19.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">🎯</span>
+                    <h3>Disciplina Mental Inquebrantable</h3>
+                    <p>Forja una mentalidad de acero que te permita lograr cualquier objetivo sin importar los obstáculos.</p>
+                    <div class="book-price">$17.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">💬</span>
+                    <h3>El Arte de la Conversación Profunda</h3>
+                    <p>Domina las técnicas avanzadas para crear conexiones profundas y conversaciones fascinantes.</p>
+                    <div class="book-price">$16.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">🚀</span>
+                    <h3>Transformación en 90 Días</h3>
+                    <p>El sistema completo paso a paso para reinventarte completamente en solo 3 meses.</p>
+                    <div class="book-price">$22.99</div>
+                </div>
+                
+                <div class="book-card fade-in">
+                    <span class="book-icon">🔥</span>
+                    <h3>Confianza Indestructible</h3>
+                    <p>Elimina la inseguridad para siempre y desarrolla una confianza auténtica que irradie poder.</p>
+                    <div class="book-price">$18.99</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">❓ Preguntas Frecuentes</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cuáles son los métodos de pago disponibles?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Aceptamos una amplia variedad de métodos de pago seguros a través de Hotmart, incluyendo tarjetas de crédito (Visa, MasterCard, American Express, etc.), PayPal y otros opciones locales según tu país.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo accedo al material una vez que compre?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Una vez que tu compra sea confirmada, recibirás un correo electrónico con las instrucciones para acceder a tu área de miembros en Hotmart. Podrás descargar todo el contenido y acceder a la comunidad VIP de forma inmediata y de por vida.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Puedo leer el libro en mi celular o Tablet?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>¡Absolutamente! Los libros están en formato PDF optimizado para cualquier dispositivo. Puedes leerlos en tu celular, tablet, computadora o incluso imprimirlos si prefieres la versión física.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Tienen algún tipo de soporte si tengo alguna duda?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>¡Por supuesto! Contamos con soporte técnico directo por email y acceso a la comunidad VIP donde tanto nuestro equipo como otros miembros te ayudarán con cualquier pregunta sobre el contenido o la implementación.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgent Offer Section -->
+    <section class="urgent-offer">
+        <div class="container">
+            <div class="offer-box">
+                <h2 class="urgent-title">🚨 ¡OFERTA ÚNICA!</h2>
+                
+                <div class="price-section">
+                    <div class="old-price">VALOR REAL: <del>$97 USD</del></div>
+                    <div class="current-price">$6.99 USD</div>
+                    <div class="discount-text">¡92% de descuento! Acceso inmediato y de por vida.</div>
+                </div>
+                
+                <div class="urgency-text">
+                    ⏰ Esta oferta está activa solo por <strong>tiempo limitado</strong>. Actúa ahora antes de que el precio suba.
+                </div>
+                
+                <div class="countdown-container">
+                    <div class="countdown-timer">
+                        <div class="countdown-box">
+                            <div class="countdown-number" id="hours">11</div>
+                            <div class="countdown-label">HORAS</div>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-box">
+                            <div class="countdown-number" id="minutes">54</div>
+                            <div class="countdown-label">MINUTOS</div>
+                        </div>
+                        <div class="countdown-separator">:</div>
+                        <div class="countdown-box">
+                            <div class="countdown-number" id="seconds">52</div>
+                            <div class="countdown-label">SEGUNDOS</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#comprar" class="cta-urgent">👆 COMPRAR AHORA</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // FAQ Accordion Functionality
+        function toggleFaq(element) {
+            const faqItem = element.closest('.faq-item');
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-item.active').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ item
+            if (isActive) {
+                faqItem.classList.remove('active');
+            } else {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Countdown Timer Functionality
+        function startCountdown() {
+            const countdownDate = new Date().getTime() + (12 * 60 * 60 * 1000);
+            
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                const hoursEl = document.getElementById('hours');
+                const minutesEl = document.getElementById('minutes');
+                const secondsEl = document.getElementById('seconds');
+                
+                if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+                
+                if (distance < 0) {
+                    clearInterval(timer);
+                    startCountdown();
+                }
+            }, 1000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // INTELLIGENT POPUP SYSTEM - Multiple Triggers (Improved Version)
+        let popupShown = false;
+        let mouseLeaveTimer;
+        let timeOnPageStarted = Date.now();
+        let scroll50Triggered = false;
+        let time15Triggered = false;
+
+        function showExitPopup(triggerType = 'unknown') {
+            if (!popupShown) {
+                popupShown = true;
+                document.getElementById('exitIntentPopup').style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                // Track popup show event with trigger type
+                console.log(`Popup triggered by: ${triggerType}`);
+                
+                // Facebook tracking if available
+                if (typeof trackFacebookEvent === 'function') {
+                    trackFacebookEvent('CustomEvent', { 
+                        event_name: 'PopupShown', 
+                        trigger_type: triggerType,
+                        time_on_page: Math.round((Date.now() - timeOnPageStarted) / 1000),
+                        source: 'landing_page_improved'
+                    });
+                }
+                
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'popup_shown', {
+                        event_category: 'engagement',
+                        event_label: triggerType
+                    });
+                }
+            }
+        }
+
+        function closeExitPopup() {
+            document.getElementById('exitIntentPopup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // 1. Exit Intent Detection (mouse leaving top of page)
+        document.addEventListener('mouseleave', (e) => {
+            if (e.clientY <= 0 && !popupShown) {
+                clearTimeout(mouseLeaveTimer);
+                mouseLeaveTimer = setTimeout(() => showExitPopup('exit_intent'), 300);
+            }
+        });
+
+        document.addEventListener('mouseenter', () => {
+            clearTimeout(mouseLeaveTimer);
+        });
+
+        // 2. 50% Scroll Trigger
+        let maxScrollReached = 0;
+        window.addEventListener('scroll', () => {
+            const scrollPercent = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+            
+            if (scrollPercent > maxScrollReached) {
+                maxScrollReached = scrollPercent;
+                
+                // Trigger popup at 50% scroll
+                if (scrollPercent >= 50 && !scroll50Triggered && !popupShown) {
+                    scroll50Triggered = true;
+                    setTimeout(() => {
+                        if (!popupShown) {
+                            showExitPopup('50_percent_scroll');
+                        }
+                    }, 1000); // 1 second delay after reaching 50%
+                }
+            }
+        });
+
+        // 3. Time-based Trigger (15 seconds)
+        setTimeout(() => {
+            if (!popupShown && !time15Triggered) {
+                time15Triggered = true;
+                showExitPopup('15_seconds_timer');
+            }
+        }, 15000); // 15 seconds
+
+        // 4. Fallback Timer (45 seconds if no other trigger activated)
+        setTimeout(() => {
+            if (!popupShown) {
+                showExitPopup('fallback_timer');
+            }
+        }, 45000);
+
+        // Close popup with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeExitPopup();
+            }
+        });
+
+        // Close popup when clicking outside
+        document.getElementById('exitIntentPopup')?.addEventListener('click', (e) => {
+            if (e.target.classList.contains('exit-popup-overlay')) {
+                closeExitPopup();
+            }
+        });
+    </script>
+
+    <!-- EXIT INTENT POPUP - Improved Version -->
+    <div id="exitIntentPopup" class="exit-popup-overlay" style="display: none;">
+        <div class="exit-popup-content">
+            <button class="exit-popup-close" onclick="closeExitPopup()">&times;</button>
+            
+            <div class="exit-popup-header">
+                <div class="exit-popup-icon">⚠️</div>
+                <h2 class="exit-popup-title">¡ESPERA! NO TE VAYAS SIN ESTO</h2>
+            </div>
+            
+            <div class="exit-popup-body">
+                <div class="exit-book-preview">
+                    <div class="exit-book-cover">
+                        <div class="exit-book-title">El Método<br>Prohibido</div>
+                        <div class="exit-book-badge">OFERTA ESPECIAL</div>
+                    </div>
+                </div>
+                
+                <div class="exit-popup-content-text">
+                    <h3 class="exit-popup-subtitle">"CONQUISTA A QUIEN QUIERAS SIN FINGIR, NI CAMBIAR QUIÉN ERES"</h3>
+                    
+                    <div class="exit-popup-question">
+                        <p>¿Cansado/a de sentirte inseguro/a, tímido/a o no saber por dónde empezar para conectar con esa persona especial?</p>
+                    </div>
+                    
+                    <div class="exit-popup-promise">
+                        <p><strong>Descubre el método probado para volverte magnético/a, despertar deseo y lograr que te vea como alguien irresistible.</strong></p>
+                    </div>
+                    
+                    <div class="exit-popup-offer">
+                        <div class="exit-offer-text">
+                            <span class="exit-highlight">El Método Prohibido es la solución que estabas buscando.</span>
+                        </div>
+                        <div class="exit-discount">
+                            <span class="exit-discount-text">¡Solo por hoy, obténlo con un 92% de descuento!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exit-popup-footer">
+                <a href="#comprar" class="exit-cta-button" onclick="closeExitPopup();">
+                    <span class="exit-cta-icon">✅</span>
+                    ¡SÍ, QUIERO MI DESCUENTO AHORA!
+                </a>
+                <p class="exit-popup-disclaimer">*La promoción termina en unas horas.</p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* EXIT INTENT POPUP STYLES - Improved Version */
+        .exit-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInOverlay 0.3s ease-out;
+        }
+
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .exit-popup-content {
+            background: linear-gradient(145deg, #1a2332, #0f1924);
+            border: 2px solid #ff6b6b;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.3);
+            animation: slideInPopup 0.4s ease-out;
+        }
+
+        @keyframes slideInPopup {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .exit-popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            color: #ff6b6b;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 1;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .exit-popup-close:hover {
+            background: rgba(255, 107, 107, 0.1);
+            transform: scale(1.1);
+        }
+
+        .exit-popup-header {
+            text-align: center;
+            padding: 30px 30px 20px;
+            border-bottom: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .exit-popup-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .exit-popup-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 900;
+            color: #ff6b6b;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .exit-popup-body {
+            padding: 25px 30px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .exit-book-preview {
+            flex-shrink: 0;
+        }
+
+        .exit-book-cover {
+            width: 140px;
+            height: 180px;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exit-book-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d);
+        }
+
+        .exit-book-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .exit-book-badge {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .exit-popup-content-text {
+            flex: 1;
+            color: white;
+        }
+
+        .exit-popup-subtitle {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffd93d;
+            margin: 0 0 15px 0;
+            line-height: 1.3;
+            text-align: center;
+        }
+
+        .exit-popup-question {
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 4px solid #ff6b6b;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .exit-popup-question p {
+            color: #e0e0e0;
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .exit-popup-promise {
+            margin: 15px 0;
+        }
+
+        .exit-popup-promise p {
+            color: #6bcf7f;
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0;
+            text-align: center;
+        }
+
+        .exit-popup-offer {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 142, 142, 0.1));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .exit-highlight {
+            color: #ffd93d;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .exit-discount-text {
+            color: #ff6b6b;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .exit-popup-footer {
+            padding: 20px 30px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 107, 107, 0.2);
+        }
+
+        .exit-cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #6bcf7f, #5fb374);
+            color: white;
+            text-decoration: none;
+            padding: 18px 35px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 25px rgba(107, 207, 127, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 15px;
+            min-width: 320px;
+        }
+
+        .exit-cta-button:hover {
+            background: linear-gradient(135deg, #5fb374, #6bcf7f);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(107, 207, 127, 0.6);
+        }
+
+        .exit-cta-icon {
+            font-size: 1.2rem;
+        }
+
+        .exit-popup-disclaimer {
+            color: #a0a0a0;
+            font-size: 0.85rem;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* RESPONSIVE - Mejorado para móvil */
+        @media (max-width: 768px) {
+            .exit-popup-overlay {
+                padding: 10px;
+                align-items: flex-start;
+                overflow-y: auto;
+            }
+            
+            .exit-popup-content {
+                width: 95%;
+                max-width: 450px;
+                margin: 10px auto;
+                max-height: 95vh;
+                overflow-y: auto;
+            }
+
+            .exit-popup-body {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .exit-book-cover {
+                width: 120px;
+                height: 160px;
+                margin: 0 auto;
+            }
+
+            .exit-popup-header {
+                padding: 20px 15px 10px;
+            }
+
+            .exit-popup-body {
+                padding: 15px;
+            }
+
+            .exit-popup-footer {
+                padding: 10px 15px 20px;
+            }
+
+            .exit-cta-button {
+                width: 90%;
+                max-width: 280px;
+                padding: 14px 20px;
+                font-size: 0.95rem;
+            }
+
+            .exit-popup-title {
+                font-size: 1.3rem;
+                line-height: 1.2;
+            }
+
+            .exit-popup-subtitle {
+                font-size: 0.95rem;
+                line-height: 1.3;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .exit-popup-overlay {
+                padding: 5px;
+            }
+            
+            .exit-popup-content {
+                width: 98%;
+                max-width: 320px;
+                margin: 5px auto;
+                border-radius: 12px;
+                max-height: 98vh;
+            }
+
+            .exit-popup-header {
+                padding: 15px 10px 8px;
+            }
+
+            .exit-popup-body {
+                padding: 10px;
+                gap: 12px;
+            }
+
+            .exit-popup-footer {
+                padding: 8px 10px 15px;
+            }
+
+            .exit-book-cover {
+                width: 100px;
+                height: 140px;
+                padding: 12px 8px;
+            }
+
+            .exit-book-title {
+                font-size: 0.85rem;
+            }
+
+            .exit-cta-button {
+                width: 95%;
+                max-width: 250px;
+                padding: 12px 16px;
+                font-size: 0.9rem;
+                min-width: unset;
+            }
+
+            .exit-popup-title {
+                font-size: 1.1rem;
+                line-height: 1.2;
+            }
+
+            .exit-popup-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .exit-popup-question p,
+            .exit-popup-promise p {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .exit-popup-content {
+                width: 99%;
+                max-width: 300px;
+                margin: 2px auto;
+            }
+
+            .exit-popup-header {
+                padding: 12px 8px 6px;
+            }
+
+            .exit-popup-body {
+                padding: 8px;
+            }
+
+            .exit-popup-footer {
+                padding: 6px 8px 12px;
+            }
+
+            .exit-popup-title {
+                font-size: 1rem;
+            }
+
+            .exit-cta-button {
+                width: 98%;
+                max-width: 220px;
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</body>
+</html>

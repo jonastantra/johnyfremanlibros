@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 El Test que Revela por Qué Pierden Interés en Ti - Johny Freeman</title>
+    <meta name="description" content="Descubre en solo 2 minutos las verdaderas razones por las que pierdes el interés de esa persona especial. Test personalizado + plan exacto.">
+    
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1261076518820563');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1261076518820563&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Facebook Pixel Code -->
+    
+    <!-- Quiz-Specific Tracking Setup -->
+    <script>
+        // Facebook Pixel Configuration for Quiz
+        window.fbPixelConfig = {
+            pixelId: '1261076518820563',
+            accessToken: 'EAAB7xi5fungBOyNDOa0rSZCw6JbgYfs78H2ZBkUV72T3XgfEMsqpjj0iYm6PKRlZC8M7PgxPXXLfkE9I6RYju3Ua2TFbfVTp0tIkA41ZBHPfHALZA3qJZBvWUDwAfA6c4LhUmuM3cG0fUueswyAsktSQ4AZAeeNqZBtelMKqdqCYjegLAzBYzOZBDrv5O56Wor6zAxwZDZD',
+            currency: 'USD'
+        };
+        
+        function getEnhancedUserData() {
+            return {
+                client_ip_address: '',
+                client_user_agent: navigator.userAgent,
+                fbc: getCookie('_fbc'),
+                fbp: getCookie('_fbp'),
+                external_id: getOrCreateClientId(),
+                event_source_url: window.location.href,
+                action_source: 'website'
+            };
+        }
+        
+        function getCookie(name) {
+            const value = "; " + document.cookie;
+            const parts = value.split("; " + name + "=");
+            if (parts.length == 2) return parts.pop().split(";").shift();
+            return '';
+        }
+        
+        function getOrCreateClientId() {
+            let clientId = localStorage.getItem('fb_client_id');
+            if (!clientId) {
+                clientId = 'client_' + Date.now() + '_' + Math.random().toString(36).substring(2);
+                localStorage.setItem('fb_client_id', clientId);
+            }
+            return clientId;
+        }
+        
+        function trackFacebookEvent(eventName, eventData = {}, value = null) {
+            const eventId = generateEventId();
+            const userData = getEnhancedUserData();
+            
+            const enhancedData = {
+                ...eventData,
+                currency: 'USD',
+                content_category: 'quiz_engagement',
+                content_type: 'quiz',
+                source: 'quiz_page',
+                event_id: eventId
+            };
+            
+            if (value !== null) {
+                enhancedData.value = parseFloat(value);
+            }
+            
+            if (typeof fbq !== 'undefined') {
+                fbq('track', eventName, enhancedData, {
+                    eventID: eventId
+                });
+                console.log('FB Quiz Event:', eventName, enhancedData);
+            }
+            
+            sendToConversionsAPI(eventName, enhancedData, userData, eventId);
+        }
+        
+        function generateEventId() {
+            return 'quiz_' + Date.now() + '_' + Math.random().toString(36).substring(2, 15);
+        }
+        
+        function sendToConversionsAPI(eventName, eventData, userData, eventId) {
+            const payload = {
+                pixel_id: window.fbPixelConfig.pixelId,
+                access_token: window.fbPixelConfig.accessToken,
+                event_name: eventName,
+                event_time: Math.floor(Date.now() / 1000),
+                event_id: eventId,
+                user_data: userData,
+                custom_data: eventData,
+                action_source: 'website'
+            };
+            
+            fetch('/api/facebook-conversions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            }).catch(error => {
+                console.log('Quiz Conversions API payload ready:', payload);
+            });
+        }
+        
+        // Quiz-specific tracking functions
+        function trackQuizStart() {
+            trackFacebookEvent('StartTrial', {
+                content_name: 'Interest Loss Quiz',
+                trial_type: 'quiz'
+            });
+        }
+        
+        function trackQuizProgress(questionNumber) {
+            trackFacebookEvent('CustomEvent', {
+                event_name: 'QuizProgress',
+                question_number: questionNumber,
+                progress_percentage: (questionNumber / 6) * 100
+            });
+        }
+        
+        function trackQuizComplete() {
+            trackFacebookEvent('CompleteRegistration', {
+                content_name: 'Quiz Completed',
+                registration_method: 'quiz'
+            });
+        }
+        
+        function trackLead(contentName = '') {
+            trackFacebookEvent('Lead', {
+                content_name: contentName || 'Quiz Lead Generation',
+                content_category: 'quiz_lead',
+                lead_type: 'quiz_completion'
+            });
+        }
+        
+        function trackViewContent(contentId, contentName) {
+            trackFacebookEvent('ViewContent', {
+                content_ids: [contentId],
+                content_name: contentName,
+                content_type: 'quiz'
+            });
+        }
+        
+        // Auto-track quiz engagement
+        window.addEventListener('load', function() {
+            trackViewContent('quiz_landing', 'Interest Loss Quiz Landing');
+        });
+    </script>
+    
+    <!-- Preconnect to fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* QUIZ STYLES - DISEÑO PROFESIONAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1e2124 0%, #2c2f33 50%, #1e2124 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        /* INTRO SCREEN */
+        .quiz-intro {
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .quiz-intro-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        .quiz-intro h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        
+        .quiz-intro-subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            margin-bottom: 2rem;
+            color: #b8c5d6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .quiz-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .quiz-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6bcf7f;
+            font-weight: 600;
+        }
+        
+        .start-quiz-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .start-quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* PROGRESS BAR */
+        .progress-container {
+            margin-bottom: 3rem;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #b8c5d6;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #36393f;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+        
+        /* QUESTION SCREEN */
+        .quiz-question {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .quiz-question.active {
+            display: block;
+        }
+        
+        .question-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #ffffff;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .option {
+            background: rgba(54, 57, 63, 0.8);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 20px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .option:hover {
+            background: rgba(54, 57, 63, 1);
+            border-color: #00d4ff;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+        
+        .option-letter {
+            background: #00d4ff;
+            color: #1e2124;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-letter {
+            background: #ffffff;
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            pointer-events: none;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .next-btn.enabled {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .next-btn:hover.enabled {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+        }
+        
+        /* RESULTS FORM */
+        .quiz-results {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .results-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+        
+        .results-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+        }
+        
+        .results-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            color: #b8c5d6;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .form-container {
+            background: rgba(54, 57, 63, 0.5);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #36393f;
+            border-radius: 8px;
+            background: #2c2f33;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00d4ff;
+        }
+        
+        .phone-container {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .country-select {
+            flex: 0 0 120px;
+        }
+        
+        .phone-input {
+            flex: 1;
+        }
+        
+        .form-note {
+            font-size: 0.85rem;
+            color: #b8c5d6;
+            margin-top: 0.5rem;
+        }
+        
+        .privacy-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+        
+        .privacy-check input {
+            width: auto;
+            margin: 0;
+        }
+        
+        .privacy-check label {
+            font-size: 0.9rem;
+            color: #b8c5d6;
+            margin: 0;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+        
+        /* FINAL RESULTS */
+        .final-results {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .final-results h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: #6bcf7f;
+        }
+        
+        .result-analysis {
+            background: rgba(54, 57, 63, 0.5);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .result-analysis h3 {
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .result-analysis p {
+            color: #b8c5d6;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .cta-final {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            text-decoration: none;
+            padding: 20px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .cta-final:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .quiz-container {
+                padding: 20px 15px;
+            }
+            
+            .quiz-features {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            
+            .option {
+                padding: 15px 20px;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+            
+            .phone-container {
+                flex-direction: column;
+            }
+            
+            .country-select {
+                flex: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .quiz-intro h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-title {
+                font-size: 1.4rem;
+            }
+            
+            .option {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .start-quiz-btn,
+            .submit-btn,
+            .cta-final {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- INTRO SCREEN -->
+        <div id="introScreen" class="quiz-intro">
+            <div class="quiz-intro-icon">⚙️</div>
+            <h1>El test que revela por qué pierden interés en ti ⚙️</h1>
+            <p class="quiz-intro-subtitle">
+                6 preguntas. 2 minutos. Diagnóstico personalizado + plan exacto.
+            </p>
+            
+            <div class="quiz-features">
+                <div class="quiz-feature">
+                    <span>✅</span>
+                    <span>Rápido</span>
+                </div>
+                <div class="quiz-feature">
+                    <span>✅</span>
+                    <span>Gratuito</span>
+                </div>
+                <div class="quiz-feature">
+                    <span>✅</span>
+                    <span>Personalizado</span>
+                </div>
+            </div>
+            
+            <button class="start-quiz-btn" onclick="startQuiz()">
+                🚀 Empezar ahora
+            </button>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div id="progressContainer" class="progress-container" style="display: none;">
+            <div class="progress-info">
+                <span id="currentStep">Paso 1 de 6</span>
+                <span id="timeRemaining">~2 min restantes</span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- QUESTION 1 -->
+        <div id="question1" class="quiz-question">
+            <h2 class="question-title">¿Qué haces cuando alguien pierde interés en ti?</h2>
+            <div class="options-container">
+                <div class="option" data-value="A" onclick="selectOption(this, 1)">
+                    <span class="option-letter">A</span>
+                    <span>Escribo más seguido</span>
+                </div>
+                <div class="option" data-value="B" onclick="selectOption(this, 1)">
+                    <span class="option-letter">B</span>
+                    <span>Me alejo sin explicación</span>
+                </div>
+                <div class="option" data-value="C" onclick="selectOption(this, 1)">
+                    <span class="option-letter">C</span>
+                    <span>Cambio el tema y retomo después</span>
+                </div>
+                <div class="option" data-value="D" onclick="selectOption(this, 1)">
+                    <span class="option-letter">D</span>
+                    <span>Insisto o salir de inmediato para "recuperar"</span>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextQuestion(2)">Siguiente</button>
+        </div>
+
+        <!-- QUESTION 2 -->
+        <div id="question2" class="quiz-question">
+            <h2 class="question-title">En una conversación, ¿qué priorizas?</h2>
+            <div class="options-container">
+                <div class="option" data-value="A" onclick="selectOption(this, 2)">
+                    <span class="option-letter">A</span>
+                    <span>Contar logros rápido</span>
+                </div>
+                <div class="option" data-value="B" onclick="selectOption(this, 2)">
+                    <span class="option-letter">B</span>
+                    <span>Pedir validación ("¿Te gusto?")</span>
+                </div>
+                <div class="option" data-value="C" onclick="selectOption(this, 2)">
+                    <span class="option-letter">C</span>
+                    <span>Ser misterioso y cortar pronto</span>
+                </div>
+                <div class="option" data-value="D" onclick="selectOption(this, 2)">
+                    <span class="option-letter">D</span>
+                    <span>Hacer preguntas que abren loops</span>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextQuestion(3)">Siguiente</button>
+        </div>
+
+        <!-- QUESTION 3 -->
+        <div id="question3" class="quiz-question">
+            <h2 class="question-title">Si tardan en responderte...</h2>
+            <div class="options-container">
+                <div class="option" data-value="A" onclick="selectOption(this, 3)">
+                    <span class="option-letter">A</span>
+                    <span>Doble/Triple texto</span>
+                </div>
+                <div class="option" data-value="B" onclick="selectOption(this, 3)">
+                    <span class="option-letter">B</span>
+                    <span>Silencio 48h</span>
+                </div>
+                <div class="option" data-value="C" onclick="selectOption(this, 3)">
+                    <span class="option-letter">C</span>
+                    <span>Invito directo</span>
+                </div>
+                <div class="option" data-value="D" onclick="selectOption(this, 3)">
+                    <span class="option-letter">D</span>
+                    <span>Dejo abierto y cierro</span>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextQuestion(4)">Siguiente</button>
+        </div>
+
+        <!-- QUESTION 4 -->
+        <div id="question4" class="quiz-question">
+            <h2 class="question-title">¿Qué te frustra más?</h2>
+            <div class="options-container">
+                <div class="option" data-value="A" onclick="selectOption(this, 4)">
+                    <span class="option-letter">A</span>
+                    <span>"Quedar en amigos"</span>
+                </div>
+                <div class="option" data-value="B" onclick="selectOption(this, 4)">
+                    <span class="option-letter">B</span>
+                    <span>La inconstancia</span>
+                </div>
+                <div class="option" data-value="C" onclick="selectOption(this, 4)">
+                    <span class="option-letter">C</span>
+                    <span>No conectar rápido</span>
+                </div>
+                <div class="option" data-value="D" onclick="selectOption(this, 4)">
+                    <span class="option-letter">D</span>
+                    <span>Perder control del marco</span>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextQuestion(5)">Siguiente</button>
+        </div>
+
+        <!-- QUESTION 5 -->
+        <div id="question5" class="quiz-question">
+            <h2 class="question-title">¿Qué preferirías mejorar primero?</h2>
+            <div class="options-container">
+                <div class="option" data-value="A" onclick="selectOption(this, 5)">
+                    <span class="option-letter">A</span>
+                    <span>Paciencia y timing</span>
+                </div>
+                <div class="option" data-value="B" onclick="selectOption(this, 5)">
+                    <span class="option-letter">B</span>
+                    <span>Autoestima y límites</span>
+                </div>
+                <div class="option" data-value="C" onclick="selectOption(this, 5)">
+                    <span class="option-letter">C</span>
+                    <span>Coherencia y constancia</span>
+                </div>
+                <div class="option" data-value="D" onclick="selectOption(this, 5)">
+                    <span class="option-letter">D</span>
+                    <span>Lectura de contexto y micro-señales</span>
+                </div>
+            </div>
+            <button class="next-btn" onclick="nextQuestion(6)">Siguiente</button>
+        </div>
+
+        <!-- QUESTION 6 -->
+        <div id="question6" class="quiz-question">
+            <h2 class="question-title">Tu mayor fortaleza en las relaciones es:</h2>
+            <div class="options-container">
+                <div class="option" data-value="A" onclick="selectOption(this, 6)">
+                    <span class="option-letter">A</span>
+                    <span>Soy auténtico y directo</span>
+                </div>
+                <div class="option" data-value="B" onclick="selectOption(this, 6)">
+                    <span class="option-letter">B</span>
+                    <span>Tengo buenas intenciones</span>
+                </div>
+                <div class="option" data-value="C" onclick="selectOption(this, 6)">
+                    <span class="option-letter">C</span>
+                    <span>Soy divertido y espontáneo</span>
+                </div>
+                <div class="option" data-value="D" onclick="selectOption(this, 6)">
+                    <span class="option-letter">D</span>
+                    <span>Entiendo las dinámicas sociales</span>
+                </div>
+            </div>
+            <button class="next-btn" onclick="showResults()">Ver mi resultado 🎯</button>
+        </div>
+
+        <!-- RESULTS FORM -->
+        <div id="resultsForm" class="quiz-results">
+            <div class="results-icon">🚀</div>
+            <h2 class="results-title">Tenemos tu resultado listo</h2>
+            <p class="results-subtitle">
+                Déjanos tu email y número de WhatsApp para ver tu resultado ahora + un bonus privado.
+            </p>
+            
+            <div class="form-container">
+                <form id="leadForm" onsubmit="submitForm(event)">
+                    <div class="form-group">
+                        <label for="userName">Nombre</label>
+                        <input type="text" id="userName" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userEmail">Email</label>
+                        <input type="email" id="userEmail" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="userPhone">WhatsApp</label>
+                        <div class="phone-container">
+                            <select class="country-select" name="country" required>
+                                <option value="+52" selected>🇲🇽 +52 (México)</option>
+                                <option value="+57">🇨🇴 +57 (Colombia)</option>
+                                <option value="+34">🇪🇸 +34 (España)</option>
+                                <option value="+54">🇦🇷 +54 (Argentina)</option>
+                                <option value="+56">🇨🇱 +56 (Chile)</option>
+                                <option value="+51">🇵🇪 +51 (Perú)</option>
+                                <option value="+58">🇻🇪 +58 (Venezuela)</option>
+                                <option value="+1">🇺🇸 +1 (USA)</option>
+                            </select>
+                            <input type="tel" class="phone-input" id="userPhone" name="phone" placeholder="Número de teléfono" required>
+                        </div>
+                        <div class="form-note">
+                            Sin spam. Úsareso solo para enviarte tu análisis en whatsapp sin problema.
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-check">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <label for="acceptTerms">Acepto los Términos y Condiciones</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        Ver el resultado 🎯
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- FINAL RESULTS -->
+        <div id="finalResults" class="final-results">
+            <h2>🎯 Tu Análisis Personalizado</h2>
+            
+            <div id="resultContent" class="result-analysis">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+            
+            <a href="index.html" class="cta-final" onclick="trackFacebookEvent('ViewContent', {content_name: 'Landing Page Redirect', source: 'quiz_completion'});">
+                🚀 Ver el Método Completo
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // QUIZ FUNCTIONALITY
+        let currentQuestion = 0;
+        let answers = {};
+        let userName = '';
+        
+        // Start the quiz
+        function startQuiz() {
+            document.getElementById('introScreen').style.display = 'none';
+            document.getElementById('progressContainer').style.display = 'block';
+            document.getElementById('question1').classList.add('active');
+            currentQuestion = 1;
+            updateProgress();
+            
+            // Track quiz start
+            trackQuizStart();
+        }
+        
+        // Select an option
+        function selectOption(element, questionNum) {
+            // Remove previous selections
+            const options = element.parentElement.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selection to clicked option
+            element.classList.add('selected');
+            
+            // Store answer
+            answers[questionNum] = element.getAttribute('data-value');
+            
+            // Enable next button
+            const nextBtn = element.parentElement.parentElement.querySelector('.next-btn');
+            nextBtn.classList.add('enabled');
+        }
+        
+        // Go to next question
+        function nextQuestion(nextNum) {
+            if (!answers[currentQuestion]) return;
+            
+            // Track quiz progress
+            trackQuizProgress(currentQuestion);
+            
+            // Hide current question
+            document.getElementById(`question${currentQuestion}`).classList.remove('active');
+            
+            // Show next question
+            if (nextNum <= 6) {
+                document.getElementById(`question${nextNum}`).classList.add('active');
+                currentQuestion = nextNum;
+                updateProgress();
+            }
+        }
+        
+        // Update progress bar
+        function updateProgress() {
+            const progress = (currentQuestion / 6) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            document.getElementById('currentStep').textContent = `Paso ${currentQuestion} de 6`;
+            
+            const timeRemaining = Math.max(1, 3 - currentQuestion);
+            document.getElementById('timeRemaining').textContent = `~${timeRemaining} min restantes`;
+        }
+        
+        // Show results form
+        function showResults() {
+            if (!answers[6]) return;
+            
+            // Track quiz completion
+            trackQuizComplete();
+            
+            document.getElementById(`question6`).classList.remove('active');
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('resultsForm').style.display = 'block';
+            
+            // Update progress to 100%
+            document.getElementById('progressFill').style.width = '100%';
+        }
+        
+        // Submit form and show final results
+        function submitForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            userName = formData.get('name');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const country = formData.get('country');
+            
+            // Track lead generation
+            trackLead('Quiz Form Submission - ' + userName);
+            
+            // Here you would normally send the data to your server
+            console.log('Form submitted:', {
+                name: userName,
+                email: email,
+                phone: country + phone,
+                answers: answers
+            });
+            
+            // Show final results
+            showFinalResults();
+        }
+        
+        // Show personalized final results
+        function showFinalResults() {
+            document.getElementById('resultsForm').style.display = 'none';
+            document.getElementById('finalResults').style.display = 'block';
+            
+            // Generate personalized result based on answers
+            const result = generatePersonalizedResult();
+            document.getElementById('resultContent').innerHTML = result;
+        }
+        
+        // Generate personalized result based on answers
+        function generatePersonalizedResult() {
+            const profile = analyzeAnswers();
+            
+            let resultHTML = '';
+            
+            if (profile === 'impaciente') {
+                resultHTML = `
+                    <h3>🔥 Perfil: "El Impaciente"</h3>
+                    <p><strong>Hola ${userName},</strong> tu principal problema es la <strong>urgencia emocional</strong>. Cuando alguien no responde como esperas, activas modo "recuperación" que paradójicamente aleja más.</p>
+                    
+                    <h3>❌ Lo que te está saboteando:</h3>
+                    <p>• Escribes múltiples mensajes cuando no responden<br>
+                    • Buscas validación constante<br>
+                    • Cambias tu estrategia demasiado rápido</p>
+                    
+                    <h3>✅ Tu plan de acción:</h3>
+                    <p>• <strong>Regla 1:1:</strong> Un mensaje tuyo = Esperar una respuesta<br>
+                    • <strong>Timing perfecto:</strong> Aprende cuándo escribir y cuándo parar<br>
+                    • <strong>Valor propio:</strong> Trabaja en tu autoestima antes que en técnicas</p>
+                    
+                    <h3>🎯 Resultado esperado:</h3>
+                    <p>En 7-14 días notarás que las personas responden más rápido y con más interés. Tu energía desesperada se convertirá en magnetismo natural.</p>
+                `;
+            } else if (profile === 'inseguro') {
+                resultHTML = `
+                    <h3>💙 Perfil: "El Buen Corazón"</h3>
+                    <p><strong>Hola ${userName},</strong> tu problema principal es la <strong>falta de límites claros</strong>. Eres auténtico y bien intencionado, pero te perciben como "demasiado disponible".</p>
+                    
+                    <h3>❌ Lo que te está saboteando:</h3>
+                    <p>• Priorizas agradar antes que atraer<br>
+                    • No generas suficiente tensión sexual<br>
+                    • Te friendzonean porque eres "muy bueno"</p>
+                    
+                    <h3>✅ Tu plan de acción:</h3>
+                    <p>• <strong>Polarización:</strong> Aprende a ser más directo en tus intenciones<br>
+                    • <strong>Escasez controlada:</strong> No siempre estar disponible<br>
+                    • <strong>Frame masculino:</strong> Liderar conversaciones sin ser agresivo</p>
+                    
+                    <h3>🎯 Resultado esperado:</h3>
+                    <p>En 10-21 días verás cómo pasan de verte como "amigo" a verte como opción romántica real. Tu amabilidad se volverá una fortaleza, no una debilidad.</p>
+                `;
+            } else if (profile === 'misterioso') {
+                resultHTML = `
+                    <h3>🎭 Perfil: "El Misterioso"</h3>
+                    <p><strong>Hola ${userName},</strong> tu estilo es <strong>crear intriga</strong>, pero a veces te pasas y generas más confusión que atracción. Sabes mantener interés pero fallas en la conexión emocional.</p>
+                    
+                    <h3>❌ Lo que te está saboteando:</h3>
+                    <p>• Eres demasiado cerrado/calculador<br>
+                    • No balanceas misterio con vulnerabilidad<br>
+                    • Las personas sienten que "juegas" demasiado</p>
+                    
+                    <h3>✅ Tu plan de acción:</h3>
+                    <p>• <strong>Vulnerabilidad estratégica:</strong> Abre momentos específicos para conectar<br>
+                    • <strong>Escalación emocional:</strong> No solo intriga, también intimidad<br>
+                    • <strong>Timing de revelación:</strong> Cuándo y cómo mostrar tu lado real</p>
+                    
+                    <h3>🎯 Resultado esperado:</h3>
+                    <p>En 7-14 días lograrás el equilibrio perfecto: mantener su curiosidad MIENTRAS construyes conexión real. Serás inolvidable por las razones correctas.</p>
+                `;
+            } else {
+                resultHTML = `
+                    <h3>🧠 Perfil: "El Estratégico"</h3>
+                    <p><strong>Hola ${userName},</strong> tienes buena comprensión de dinámicas sociales, pero necesitas <strong>refinamiento en la ejecución</strong>. Sabes la teoría, falta perfeccionar la práctica.</p>
+                    
+                    <h3>❌ Lo que te está saboteando:</h3>
+                    <p>• Sobre-analizas en lugar de sentir el momento<br>
+                    • A veces pareces "demasiado calculado"<br>
+                    • Falta naturalidad en la aplicación</p>
+                    
+                    <h3>✅ Tu plan de acción:</h3>
+                    <p>• <strong>Calibración avanzada:</strong> Leer micro-señales en tiempo real<br>
+                    • <strong>Fluidez natural:</strong> Hacer que las técnicas se sientan orgánicas<br>
+                    • <strong>Adaptabilidad:</strong> Ajustar el enfoque según el tipo de persona</p>
+                    
+                    <h3>🎯 Resultado esperado:</h3>
+                    <p>En 5-10 días notarás cómo tu conocimiento se convierte en resultados consistentes. Pasarás de "entender" a "dominar" las interacciones.</p>
+                `;
+            }
+            
+            return resultHTML;
+        }
+        
+        // Analyze answers to determine profile
+        function analyzeAnswers() {
+            let impacienteScore = 0;
+            let inseguroScore = 0;
+            let misteriososScore = 0;
+            let estrategicoScore = 0;
+            
+            // Question 1: ¿Qué haces cuando alguien pierde interés en ti?
+            if (answers[1] === 'A') impacienteScore += 2; // Escribo más seguido
+            if (answers[1] === 'B') misteriososScore += 2; // Me alejo sin explicación
+            if (answers[1] === 'C') estrategicoScore += 2; // Cambio el tema y retomo después
+            if (answers[1] === 'D') impacienteScore += 1; // Insisto o salir de inmediato
+            
+            // Question 2: En una conversación, ¿qué priorizas?
+            if (answers[2] === 'A') impacienteScore += 1; // Contar logros rápido
+            if (answers[2] === 'B') inseguroScore += 2; // Pedir validación
+            if (answers[2] === 'C') misteriososScore += 2; // Ser misterioso y cortar pronto
+            if (answers[2] === 'D') estrategicoScore += 2; // Hacer preguntas que abren loops
+            
+            // Question 3: Si tardan en responderte...
+            if (answers[3] === 'A') impacienteScore += 2; // Doble/Triple texto
+            if (answers[3] === 'B') misteriososScore += 2; // Silencio 48h
+            if (answers[3] === 'C') inseguroScore += 1; // Invito directo
+            if (answers[3] === 'D') estrategicoScore += 2; // Dejo abierto y cierro
+            
+            // Question 4: ¿Qué te frustra más?
+            if (answers[4] === 'A') inseguroScore += 2; // "Quedar en amigos"
+            if (answers[4] === 'B') impacienteScore += 1; // La inconstancia
+            if (answers[4] === 'C') misteriososScore += 1; // No conectar rápido
+            if (answers[4] === 'D') estrategicoScore += 2; // Perder control del marco
+            
+            // Question 5: ¿Qué preferirías mejorar primero?
+            if (answers[5] === 'A') impacienteScore += 2; // Paciencia y timing
+            if (answers[5] === 'B') inseguroScore += 2; // Autoestima y límites
+            if (answers[5] === 'C') misteriososScore += 1; // Coherencia y constancia
+            if (answers[5] === 'D') estrategicoScore += 2; // Lectura de contexto y micro-señales
+            
+            // Question 6: Tu mayor fortaleza en las relaciones es:
+            if (answers[6] === 'A') inseguroScore += 1; // Soy auténtico y directo
+            if (answers[6] === 'B') inseguroScore += 2; // Tengo buenas intenciones
+            if (answers[6] === 'C') misteriososScore += 1; // Soy divertido y espontáneo
+            if (answers[6] === 'D') estrategicoScore += 2; // Entiendo las dinámicas sociales
+            
+            // Determine dominant profile
+            const scores = {
+                impaciente: impacienteScore,
+                inseguro: inseguroScore,
+                misterioso: misteriososScore,
+                estrategico: estrategicoScore
+            };
+            
+            let maxScore = 0;
+            let dominantProfile = 'estrategico';
+            
+            for (const [profile, score] of Object.entries(scores)) {
+                if (score > maxScore) {
+                    maxScore = score;
+                    dominantProfile = profile;
+                }
+            }
+            
+            return dominantProfile;
+        }
+        
+        // Analytics tracking (optional)
+        function trackEvent(eventName, eventData = {}) {
+            // Google Analytics 4
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, eventData);
+            }
+            
+            // Console log for debugging
+            console.log('Quiz Event:', eventName, eventData);
+        }
+        
+        // Track quiz start
+        function trackQuizStart() {
+            trackEvent('quiz_started', {
+                event_category: 'quiz',
+                event_label: 'interest_loss_quiz'
+            });
+        }
+        
+        // Track quiz completion
+        function trackQuizComplete() {
+            trackEvent('quiz_completed', {
+                event_category: 'quiz',
+                event_label: 'interest_loss_quiz',
+                answers: answers
+            });
+        }
+        
+        // Initialize tracking
+        document.addEventListener('DOMContentLoaded', () => {
+            trackEvent('quiz_page_view', {
+                event_category: 'quiz',
+                event_label: 'interest_loss_quiz'
+            });
+        });
+    </script>
+</body>
+</html>

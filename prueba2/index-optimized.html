@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johny Freeman - Colección Completa de Libros</title>
+    <meta name="description" content="Descubre los 10 libros más poderosos de Johny Freeman para transformar tu vida, relaciones y mentalidad.">
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Critical CSS inline (hero section only) -->
+    <style>
+        /* Critical above-the-fold CSS */
+        :root {
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-medium: #4a4a4a;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --space-lg: 24px;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--white);
+            padding: 120px 0;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            animation: imageFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes imageFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-text {
+            text-align: left;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+        
+        .hero-highlight {
+            color: var(--primary);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            margin-bottom: 3rem;
+            color: var(--text-medium);
+            font-weight: 400;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 16px 32px;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            .hero-text {
+                text-align: center;
+            }
+            
+            .hero-image {
+                max-width: 90%;
+                animation: none;
+            }
+        }
+    </style>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="styles.css"></noscript>
+    
+    <!-- Load fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-visual">
+                    <img src="../images/superacion.webp" alt="Transformación Personal: De la frustración al éxito - Del fracaso a la celebración" class="hero-image" loading="eager" width="800" height="600">
+                </div>
+                <div class="hero-text">
+                    <h1>Colección Completa <span class="hero-highlight">Johny Freeman</span></h1>
+                    <p class="hero-subtitle">
+                        Los 10 libros más poderosos para transformar tu vida, relaciones y mentalidad. 
+                        Métodos probados por más de 5,000 personas.
+                    </p>
+                    <a href="#featured" class="btn-primary">Descubrir el Método</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Book Section -->
+    <section id="featured" class="section section-alt">
+        <div class="container">
+            <div class="book-presentation">
+                <div class="book-visual">
+                    <div class="book-cover">
+                        <div class="book-title">El Manual<br>Prohibido</div>
+                        <div class="book-subtitle">Conquista desde tu esencia.<br>Sé irresistible sin fingir.</div>
+                        <div class="book-badge">Método Prohibido</div>
+                    </div>
+                </div>
+                
+                <div class="book-info">
+                    <h2 class="featured-title">El Método Prohibido</h2>
+                    <h3 class="featured-subtitle">Conquista a quien quieras sin fingir, ni cambiar quién eres</h3>
+                    
+                    <div class="featured-description">
+                        <p><strong>¿Cansado/a de sentirte inseguro/a, tímido/a o no saber por dónde empezar para conectar con esa persona especial?</strong></p>
+                    </div>
+                    
+                    <div class="featured-promise">
+                        <p>Descubre el método probado para volverte magnético/a, despertar deseo y lograr que te vea como alguien irresistible.</p>
+                    </div>
+                    
+                    <a href="#quiz" class="btn-primary">¡Quiero ser irresistible!</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="section">
+        <div class="container">
+            <div class="quiz-content">
+                <h2 class="section-title">¿Te identificas con esto?</h2>
+                <p class="section-subtitle">Responde mentalmente estas preguntas para descubrir cómo el Método Prohibido puede cambiar tu realidad:</p>
+                
+                <div class="quiz-questions">
+                    <div class="quiz-item">
+                        <span class="quiz-check">✓</span>
+                        <p>¿Te cuesta iniciar una conversación con alguien que te atrae?</p>
+                    </div>
+                    
+                    <div class="quiz-item">
+                        <span class="quiz-check">✓</span>
+                        <p>¿Sientes que tus citas se vuelven aburridas o monótonas?</p>
+                    </div>
+                    
+                    <div class="quiz-item">
+                        <span class="quiz-check">✓</span>
+                        <p>¿Te gustaría saber exactamente qué decir y cómo actuar para generar interés?</p>
+                    </div>
+                    
+                    <div class="quiz-item">
+                        <span class="quiz-check">✓</span>
+                        <p>¿Quieres que esa persona te busque y piense en ti constantemente?</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-result">
+                    <h3>Si respondiste "SÍ" a alguna de estas preguntas, el Método Prohibido es tu solución definitiva.</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="books" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Los 10 Libros Que Cambiarán Tu Vida</h2>
+            
+            <div class="books-grid">
+                <article class="book-card">
+                    <span class="book-icon">📖</span>
+                    <h3>El Método Prohibido</h3>
+                    <p>Conquista a quien quieras sin fingir, ni cambiar quién eres. La guía definitiva para volverte irresistible.</p>
+                    <div class="book-price">$19.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">👑</span>
+                    <h3>Guía para ser un Hombre de Alto Valor</h3>
+                    <p>Desarrolla la mentalidad, presencia y características que te convertirán en un hombre de alto valor.</p>
+                    <div class="book-price">$17.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">🏛️</span>
+                    <h3>El Estoicismo para la Felicidad</h3>
+                    <p>Cómo encontrar la satisfacción y la paz en un mundo caótico usando principios estoicos milenarios.</p>
+                    <div class="book-price">$16.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">🧠</span>
+                    <h3>Psicología de la Seducción</h3>
+                    <p>Reglas no escritas para conquistar con maestría. Cómo dominar las dinámicas del deseo y el poder.</p>
+                    <div class="book-price">$21.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">💰</span>
+                    <h3>Mentalidad de Abundancia</h3>
+                    <p>Transforma tu forma de pensar sobre el dinero, las oportunidades y el éxito para crear riqueza.</p>
+                    <div class="book-price">$18.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">⚡</span>
+                    <h3>Energía Magnética Masculina</h3>
+                    <p>Desarrolla un carisma natural y una presencia que atrae naturalmente a las personas hacia ti.</p>
+                    <div class="book-price">$19.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">🎯</span>
+                    <h3>Disciplina Mental Inquebrantable</h3>
+                    <p>Forja una mentalidad de acero que te permita lograr cualquier objetivo sin importar los obstáculos.</p>
+                    <div class="book-price">$17.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">💬</span>
+                    <h3>El Arte de la Conversación Profunda</h3>
+                    <p>Domina las técnicas avanzadas para crear conexiones profundas y conversaciones fascinantes.</p>
+                    <div class="book-price">$16.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">🚀</span>
+                    <h3>Transformación en 90 Días</h3>
+                    <p>El sistema completo paso a paso para reinventarte completamente en solo 3 meses.</p>
+                    <div class="book-price">$22.99</div>
+                </article>
+                
+                <article class="book-card">
+                    <span class="book-icon">🔥</span>
+                    <h3>Confianza Indestructible</h3>
+                    <p>Elimina la inseguridad para siempre y desarrolla una confianza auténtica que irradie poder.</p>
+                    <div class="book-price">$18.99</div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cuáles son los métodos de pago disponibles?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Aceptamos una amplia variedad de métodos de pago seguros a través de Hotmart, incluyendo tarjetas de crédito, PayPal y otros métodos locales según tu país.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo accedo al material una vez que compre?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Una vez confirmada tu compra, recibirás un correo electrónico con las instrucciones para acceder a tu área de miembros donde podrás descargar todo el contenido.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Puedo leer los libros en mi celular?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>¡Absolutamente! Los libros están en formato PDF optimizado para cualquier dispositivo. Puedes leerlos en tu celular, tablet o computadora.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Tienen soporte si tengo dudas?</span>
+                        <span class="faq-icon">▲</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Por supuesto. Contamos con soporte técnico directo y acceso a una comunidad VIP donde nuestro equipo te ayudará con cualquier pregunta.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="pricing-card">
+                <h2 class="pricing-title">Oferta Especial</h2>
+                <div class="pricing-old">Valor regular: $97 USD</div>
+                <div class="pricing-current">$6.99 USD</div>
+                <p class="pricing-description">92% de descuento - Acceso inmediato y de por vida</p>
+                
+                <div class="countdown-timer">
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="hours">11</div>
+                        <div class="countdown-label">Horas</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="minutes">54</div>
+                        <div class="countdown-label">Min</div>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-box">
+                        <div class="countdown-number" id="seconds">52</div>
+                        <div class="countdown-label">Seg</div>
+                    </div>
+                </div>
+                
+                <a href="#purchase" class="btn-primary btn-large">Obtener Colección Completa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Load non-critical CSS -->
+    <script>
+        // Load full stylesheet after critical content is rendered
+        if (!document.querySelector('link[href="styles.css"]')) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'styles.css';
+            document.head.appendChild(link);
+        }
+    </script>
+
+    <!-- Load JavaScript -->
+    <script>
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const faqItem = element.closest('.faq-item');
+            const isActive = faqItem.classList.contains('active');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-item.active').forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle current FAQ
+            if (isActive) {
+                faqItem.classList.remove('active');
+            } else {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            const countdownDate = new Date().getTime() + (12 * 60 * 60 * 1000);
+            
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                const hoursEl = document.getElementById('hours');
+                const minutesEl = document.getElementById('minutes');
+                const secondsEl = document.getElementById('seconds');
+                
+                if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+                
+                if (distance < 0) {
+                    clearInterval(timer);
+                    startCountdown();
+                }
+            }, 1000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            startCountdown();
+            
+            // Fade in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.book-card, .quiz-item, .faq-item').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Colección Completa Johny Freeman",
+      "description": "Los 10 libros más poderosos para transformar tu vida, relaciones y mentalidad",
+      "brand": {
+        "@type": "Brand",
+        "name": "Johny Freeman"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "6.99",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "5000"
+      }
+    }
+    </script>
+</body>
+</html>
+
