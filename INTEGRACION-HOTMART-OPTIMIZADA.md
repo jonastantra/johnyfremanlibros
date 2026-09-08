@@ -73,7 +73,7 @@ setTimeout(loadHotmart, 3000);
 ```html
 <!-- EJEMPLO: Botón principal optimizado -->
 <a onclick="initHotmartPayment(); trackPurchase(49.99, ['collection_complete'], [{id: 'collection_complete', quantity: 1, item_price: 49.99}]); return false;" 
-   href="https://pay.hotmart.com/W94718691D?checkoutMode=2" 
+   href="https://pay.hotmart.com/B101666748U?bid=1756610296098" 
    class="cta-primary hotmart-fb hotmart__button-checkout">
     🔥 OBTENER COLECCIÓN COMPLETA AHORA
 </a>
@@ -224,7 +224,7 @@ Tu sitio web ahora tiene:
 
 1. ✅ Usar `index-ultra-optimized.html` como archivo principal
 2. ✅ Asegurar que `content-sections.html` está actualizado
-3. ✅ Verificar que el link de Hotmart es correcto: `W94718691D`
+3. ✅ Verificar que el link de Hotmart es correcto: `B101666748U`
 4. ✅ Testear en diferentes dispositivos
 
 **¡TU SITIO WEB ESTÁ AHORA OPTIMIZADO AL MÁXIMO NIVEL CON PAGOS HOTMART INTEGRADOS!** 🚀💳
